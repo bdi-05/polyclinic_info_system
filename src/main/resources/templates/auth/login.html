@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Вход</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<div class="container">
+  <h1>Вход</h1>
+
+  <div class="msg" th:if="${param.error}">
+    Неверный email или пароль.
+  </div>
+
+  <div class="msg" th:if="${param.logout}">
+    Вы вышли из системы.
+  </div>
+
+  <form th:action="@{/login}" method="post">
+    <label>Email</label>
+    <input type="email" name="username" placeholder="user@mail.ru" required>
+
+    <label>Пароль</label>
+    <input type="password" name="password" placeholder="••••••••" required>
+
+    <button type="submit">Войти</button>
+  </form>
+
+  <p class="hint">
+    Нет аккаунта? <a th:href="@{/register}">Регистрация</a>
+  </p>
+</div>
+</body>
+</html>

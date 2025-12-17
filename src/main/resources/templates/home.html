@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ИС Поликлиники — Главная</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Информационно-справочная система поликлиники</h1>
+
+    <p>Вы вошли как: <b th:text="${email}">user@mail.ru</b></p>
+
+    <hr>
+
+    <h3>Меню</h3>
+    <ul>
+        <li><a th:href="@{/about}">Об авторе</a></li>
+        <li><a th:href="@{/logout}">Выйти</a></li>
+    </ul>
+
+    <p class="hint">
+        Дальше сюда добавим пункты меню по ролям: пациент / врач / регистратура / админ.
+    </p>
+</div>
+</body>
+</html>
