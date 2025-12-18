@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Статистика</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <span class="brand">Поликлиника</span>
+      <span class="brand-subtitle">Раздел: статистика</span>
+    </div>
+    <div class="user-block">
+      <a class="btn btn-light btn-small" th:href="@{/}">На главную</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="card">
+    <div class="row-between">
+      <h1>Отчёты и аналитика</h1>
+
+      <form th:action="@{/stats}" method="get" style="display:flex; gap:10px; align-items:end;">
+        <div>
+          <label class="label">Период</label>
+          <select class="input" name="days">
+            <option value="7"  th:selected="${days == 7}">7 дней</option>
+            <option value="14" th:selected="${days == 14}">14 дней</option>
+            <option value="30" th:selected="${days == 30}">30 дней</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Показать</button>
+      </form>
+    </div>
+    <div class="muted" style="margin-top:8px;">
+      Период: <span th:text="${#temporals.format(from, 'dd.MM.yyyy')}">—</span>
+      — <span th:text="${#temporals.format(to, 'dd.MM.yyyy')}">—</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">Ключевые показатели</h2>
+
+    <div class="filters-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div>
+        <div class="label">Всего записей (за период)</div>
+        <div style="font-size: 28px; font-weight: 700;" th:text="${totalAppointments}">0</div>
+      </div>
+      <div>
+        <div class="label">Записей сегодня</div>
+        <div style="font-size: 28px; font-weight: 700;" th:text="${todayAppointments}">0</div>
+      </div>
+      <div>
+        <div class="label">Предстоящие (до конца периода)</div>
+        <div style="font-size: 28px; font-weight: 700;" th:text="${upcomingAppointments}">0</div>
+      </div>
+      <div>
+        <div class="label">Прошедшие (внутри периода)</div>
+        <div style="font-size: 28px; font-weight: 700;" th:text="${pastAppointments}">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">Динамика записей (по дням)</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+        <tr>
+          <th>Дата</th>
+          <th>Количество записей</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${daily}">
+          <td th:text="${#temporals.format(r.day, 'dd.MM.yyyy')}">17.12.2025</td>
+          <td th:text="${r.total}">0</td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(daily)}">
+          <td colspan="2" class="muted" style="padding:18px; text-align:center;">Нет данных за период.</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="filters-grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+    <div class="card">
+      <h2 style="margin-top:0;">Топ врачей</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+          <tr>
+            <th>Врач</th>
+            <th>Специализация</th>
+            <th>Записей</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="r : ${topDoctors}">
+            <td th:text="${r.doctorName}">Петров Пётр</td>
+            <td th:text="${r.specialization}">Терапевт</td>
+            <td th:text="${r.total}">0</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(topDoctors)}">
+            <td colspan="3" class="muted" style="padding:18px; text-align:center;">Нет данных за период.</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Популярные специализации</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+          <tr>
+            <th>Специализация</th>
+            <th>Записей</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="r : ${topSpecs}">
+            <td th:text="${r.specialization}">Терапевт</td>
+            <td th:text="${r.total}">0</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(topSpecs)}">
+            <td colspan="2" class="muted" style="padding:18px; text-align:center;">Нет данных за период.</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

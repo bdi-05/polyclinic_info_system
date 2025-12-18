@@ -1,27 +1,136 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>ИС Поликлиники — Главная</title>
     <link rel="stylesheet" th:href="@{/css/main.css}">
 </head>
 <body>
-<div class="container">
-    <h1>Информационно-справочная система поликлиники</h1>
 
-    <p>Вы вошли как: <b th:text="${email}">user@mail.ru</b></p>
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand-block">
+            <span class="brand">Поликлиника</span>
+            <span class="brand-subtitle">Информационно-справочная система</span>
+        </div>
 
-    <hr>
+        <div class="user-block">
+            <span class="user-label">Пользователь:</span>
+            <span class="user-email" th:text="${email}">user@mail.ru</span>
 
-    <h3>Меню</h3>
-    <ul>
-        <li><a th:href="@{/about}">Об авторе</a></li>
-        <li><a th:href="@{/logout}">Выйти</a></li>
-    </ul>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <input type="hidden"
+                       th:if="${_csrf != null}"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+                <button type="submit" class="btn btn-light btn-small">Выйти</button>
+            </form>
+        </div>
+    </div>
+</header>
 
-    <p class="hint">
-        Дальше сюда добавим пункты меню по ролям: пациент / врач / регистратура / админ.
-    </p>
-</div>
+<main class="container">
+
+    <div class="card">
+        <h1>Главная страница</h1>
+
+        <p class="muted">
+            Добро пожаловать, <b th:text="${displayName}">пользователь</b>!
+        </p>
+
+        <p class="muted">
+            Используйте разделы ниже для работы с системой.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Разделы системы</h3>
+
+        <div class="menu-grid">
+
+            <!-- Пациенты: ADMIN, REGISTRY -->
+            <a class="menu-card" th:href="@{/patients}"
+               sec:authorize="hasAnyRole('ADMIN','REGISTRY')">
+                <span class="menu-title">Пациенты</span>
+                <span class="menu-desc">Просмотр и учёт пациентов</span>
+            </a>
+
+            <!-- Врачи: ADMIN, REGISTRY -->
+            <a class="menu-card" th:href="@{/doctors}"
+               sec:authorize="hasAnyRole('ADMIN','REGISTRY')">
+                <span class="menu-title">Врачи</span>
+                <span class="menu-desc">Список врачей и специализации</span>
+            </a>
+
+            <!-- Записи: ADMIN, REGISTRY, DOCTOR -->
+            <a class="menu-card" th:href="@{/appointments}"
+               sec:authorize="hasAnyRole('ADMIN','REGISTRY','DOCTOR')">
+                <span class="menu-title">Запись на приём</span>
+                <span class="menu-desc">Создание и просмотр записей</span>
+            </a>
+
+            <!-- Статистика: только ADMIN -->
+            <a class="menu-card" th:href="@{/stats}"
+               sec:authorize="hasRole('ADMIN')">
+                <span class="menu-title">Статистика</span>
+                <span class="menu-desc">Отчёты и аналитика</span>
+            </a>
+
+            <!-- Об авторе: всем залогиненным (по твоему SecurityConfig /about authenticated) -->
+            <a class="menu-card" th:href="@{/about}">
+                <span class="menu-title">Об авторе</span>
+                <span class="menu-desc">Информация о проекте</span>
+            </a>
+
+        </div>
+
+        <p class="hint" style="margin-top:12px;">
+            Доступ к созданию, редактированию и удалению данных ограничен ролями.
+        </p>
+    </div>
+
+    <!-- Ближайшие записи (показываем только если контроллер положил upcomingAppointments) -->
+    <div class="card" th:if="${upcomingAppointments != null}">
+        <h3>Ближайшие записи</h3>
+
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Дата и время</th>
+                    <th>Врач</th>
+                    <th>Пациент</th>
+                    <th>Примечание</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${upcomingAppointments}">
+                    <td th:text="${a.appointmentDateTime}">2025-12-20T12:00</td>
+                    <td th:text="${a.doctor.fullName}">Иванов Иван</td>
+                    <td th:text="${a.patient.fullName}">Петров Пётр</td>
+                    <td th:text="${a.note}">—</td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(upcomingAppointments)}">
+                    <td colspan="4" class="muted" style="padding:18px; text-align:center;">
+                        Ближайших записей нет.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>© 2025 Поликлиника</span>
+        <span class="muted">Учебный проект</span>
+    </div>
+</footer>
+
 </body>
 </html>

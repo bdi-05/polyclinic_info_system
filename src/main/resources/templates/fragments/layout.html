@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="${title} ?: 'Поликлиника — Информационно-справочная система'">Поликлиника</title>
+
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="brand" th:href="@{/}">Поликлиника</a>
+    <span class="subtitle">Информационно-справочная система</span>
+  </div>
+
+  <nav class="menu">
+    <a th:href="@{/}" th:classappend="${activePage}=='home' ? ' active' : ''">Главная</a>
+
+    <!-- Записи: ADMIN, REGISTRY, DOCTOR -->
+    <a sec:authorize="hasAnyRole('ADMIN','REGISTRY','DOCTOR')"
+       th:href="@{/appointments}"
+       th:classappend="${activePage}=='appointments' ? ' active' : ''">Записи</a>
+
+    <!-- Пациенты: ADMIN, REGISTRY -->
+    <a sec:authorize="hasAnyRole('ADMIN','REGISTRY')"
+       th:href="@{/patients}"
+       th:classappend="${activePage}=='patients' ? ' active' : ''">Пациенты</a>
+
+    <!-- Врачи: ADMIN, REGISTRY -->
+    <a sec:authorize="hasAnyRole('ADMIN','REGISTRY')"
+       th:href="@{/doctors}"
+       th:classappend="${activePage}=='doctors' ? ' active' : ''">Врачи</a>
+
+    <!-- Статистика: ADMIN, REGISTRY, DOCTOR -->
+    <a sec:authorize="hasAnyRole('ADMIN','REGISTRY','DOCTOR')"
+       th:href="@{/stats}"
+       th:classappend="${activePage}=='stats' ? ' active' : ''">Статистика</a>
+
+    <!-- Об авторе: любой залогиненный -->
+    <a sec:authorize="isAuthenticated()"
+       th:href="@{/about}"
+       th:classappend="${activePage}=='about' ? ' active' : ''">Об авторе</a>
+
+    <span class="menu-sep"></span>
+
+    <!-- Logout: строго POST + csrf -->
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+      <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+      <button class="btn btn-light btn-small" type="submit">Выйти</button>
+    </form>
+  </nav>
+</header>
+
+<main class="container">
+  <div th:fragment="content"></div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="muted">© <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2025</span> Поликлиника</span>
+    <span class="muted">Учебный проект</span>
+  </div>
+</footer>
+
+</body>
+</html>

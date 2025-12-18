@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${mode == 'edit' ? 'Редактирование врача' : 'Новый врач'}">Врач</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <span class="brand">Поликлиника</span>
+      <span class="brand-subtitle" th:text="${mode == 'edit' ? 'Редактирование' : 'Создание'}">Создание</span>
+    </div>
+    <div class="user-block">
+      <a class="btn btn-light btn-small" th:href="@{/doctors}">К списку</a>
+      <a class="btn btn-light btn-small" th:href="@{/}">На главную</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <h1 th:text="${mode == 'edit' ? 'Редактирование врача' : 'Новый врач'}"></h1>
+
+  <form class="card"
+        th:action="${mode == 'edit'} ? @{/doctors/{id}(id=${doctor.id})} : @{/doctors}"
+        method="post"
+        th:object="${doctor}">
+
+    <div class="row">
+      <div class="col">
+        <label>Фамилия *</label>
+        <input class="input" type="text" th:field="*{lastName}" required>
+        <div class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+      </div>
+
+      <div class="col">
+        <label>Имя *</label>
+        <input class="input" type="text" th:field="*{firstName}" required>
+        <div class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+      </div>
+
+      <div class="col">
+        <label>Отчество</label>
+        <input class="input" type="text" th:field="*{middleName}">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Специализация *</label>
+        <input class="input" type="text" th:field="*{specialization}" placeholder="Например: терапевт" required>
+        <div class="field-error" th:if="${#fields.hasErrors('specialization')}" th:errors="*{specialization}"></div>
+      </div>
+
+      <div class="col">
+        <label>Кабинет</label>
+        <input class="input" type="text" th:field="*{cabinet}" placeholder="Например: 215">
+      </div>
+
+      <div class="col">
+        <label>Телефон</label>
+        <input class="input" type="text" th:field="*{phone}" placeholder="+7XXXXXXXXXX">
+        <div class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Email</label>
+        <input class="input" type="email" th:field="*{email}">
+        <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit" th:text="${mode == 'edit' ? 'Сохранить' : 'Создать'}"></button>
+      <a class="btn btn-light" th:href="@{/doctors}">Отмена</a>
+    </div>
+
+  </form>
+</main>
+
+</body>
+</html>

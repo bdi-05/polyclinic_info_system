@@ -1,6 +1,12 @@
 package ru.fa.polyclinic.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Pattern;
+
 import java.time.LocalDate;
 
 @Entity
@@ -11,31 +17,35 @@ public class Patient {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "last_name", nullable = false, length = 80)
+    @NotBlank(message = "Фамилия обязательна")
+    @Column(nullable = false)
     private String lastName;
 
-    @Column(name = "first_name", nullable = false, length = 80)
+    @NotBlank(message = "Имя обязательно")
+    @Column(nullable = false)
     private String firstName;
 
-    @Column(name = "middle_name", length = 80)
+    @Column
     private String middleName;
 
-    @Column(name = "birth_date", nullable = false)
+    @NotNull(message = "Дата рождения обязательна")
+    @Past(message = "Дата рождения должна быть в прошлом")
+    @Column(nullable = false)
     private LocalDate birthDate;
 
-    @Column(name = "phone", length = 30)
+    @Pattern(regexp = "^(\\+7|8)?\\d{10}$", message = "Телефон должен быть в формате +7XXXXXXXXXX или 8XXXXXXXXXX")
+    @Column
     private String phone;
 
-    @Column(name = "email", length = 120)
+    @Email(message = "Некорректный email")
+    @Column
     private String email;
 
-    @Column(name = "policy_number", length = 50)
+    @Column(length = 50)
     private String policyNumber;
 
     public Patient() {
     }
-
-    // --- getters/setters ---
 
     public Long getId() {
         return id;
@@ -50,7 +60,7 @@ public class Patient {
     }
 
     public void setLastName(String lastName) {
-        this.lastName = lastName == null ? null : lastName.trim();
+        this.lastName = lastName != null ? lastName.trim() : null;
     }
 
     public String getFirstName() {
@@ -58,7 +68,7 @@ public class Patient {
     }
 
     public void setFirstName(String firstName) {
-        this.firstName = firstName == null ? null : firstName.trim();
+        this.firstName = firstName != null ? firstName.trim() : null;
     }
 
     public String getMiddleName() {
@@ -66,7 +76,7 @@ public class Patient {
     }
 
     public void setMiddleName(String middleName) {
-        this.middleName = middleName == null ? null : middleName.trim();
+        this.middleName = middleName != null ? middleName.trim() : null;
     }
 
     public LocalDate getBirthDate() {
@@ -82,7 +92,7 @@ public class Patient {
     }
 
     public void setPhone(String phone) {
-        this.phone = phone == null ? null : phone.trim();
+        this.phone = phone != null ? phone.trim() : null;
     }
 
     public String getEmail() {
@@ -90,7 +100,7 @@ public class Patient {
     }
 
     public void setEmail(String email) {
-        this.email = email == null ? null : email.trim();
+        this.email = email != null ? email.trim() : null;
     }
 
     public String getPolicyNumber() {
@@ -98,7 +108,7 @@ public class Patient {
     }
 
     public void setPolicyNumber(String policyNumber) {
-        this.policyNumber = policyNumber == null ? null : policyNumber.trim();
+        this.policyNumber = policyNumber != null ? policyNumber.trim() : null;
     }
 
     @Transient

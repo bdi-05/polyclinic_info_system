@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${mode == 'edit' ? 'Редактирование пациента' : 'Новый пациент'}">Пациент</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <span class="brand">Поликлиника</span>
+      <span class="brand-subtitle"
+            th:text="${mode == 'edit' ? 'Редактирование пациента' : 'Новый пациент'}">Пациент</span>
+    </div>
+
+    <div class="user-block">
+      <a class="btn btn-light btn-small" th:href="@{/}">На главную</a>
+      <a class="btn btn-light btn-small" th:href="@{/patients}">Пациенты</a>
+
+      <form th:action="@{/logout}" method="post" style="display:inline;">
+        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button class="btn btn-light btn-small" type="submit">Выйти</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="card">
+    <div class="row-between">
+      <h1 class="m0" th:text="${mode == 'edit' ? 'Редактирование пациента' : 'Новый пациент'}"></h1>
+      <span class="muted">Поля со звёздочкой обязательны</span>
+    </div>
+
+    <form th:object="${patient}"
+          th:action="${mode == 'edit'} ? @{/patients/{id}(id=${patient.id})} : @{/patients}"
+          method="post">
+
+      <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+      <div class="row">
+        <div class="col">
+          <label class="label">Фамилия *</label>
+          <input class="input" type="text" th:field="*{lastName}" required>
+          <div class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+        </div>
+
+        <div class="col">
+          <label class="label">Имя *</label>
+          <input class="input" type="text" th:field="*{firstName}" required>
+          <div class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+        </div>
+
+        <div class="col">
+          <label class="label">Отчество</label>
+          <input class="input" type="text" th:field="*{middleName}">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label class="label">Дата рождения *</label>
+          <input class="input" type="date" th:field="*{birthDate}" required>
+          <div class="field-error" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></div>
+        </div>
+
+        <div class="col">
+          <label class="label">Телефон</label>
+          <input class="input" type="text" th:field="*{phone}" placeholder="+7XXXXXXXXXX или 8XXXXXXXXXX">
+          <div class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+        </div>
+
+        <div class="col">
+          <label class="label">Email</label>
+          <input class="input" type="email" th:field="*{email}">
+          <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label class="label">Полис</label>
+          <input class="input" type="text" th:field="*{policyNumber}">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit" th:text="${mode == 'edit' ? 'Сохранить' : 'Создать'}"></button>
+        <a class="btn btn-light" th:href="@{/patients}">Отмена</a>
+      </div>
+    </form>
+  </div>
+</main>
+
+</body>
+</html>

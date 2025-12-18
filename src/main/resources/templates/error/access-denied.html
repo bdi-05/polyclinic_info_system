@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Доступ запрещён</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <span class="brand">Поликлиника</span>
+      <span class="brand-subtitle">Доступ запрещён</span>
+    </div>
+    <div class="user-block">
+      <a class="btn btn-light btn-small" th:href="@{/}">На главную</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="card">
+    <h1>403 — нет прав</h1>
+    <p class="muted">У вашей роли нет доступа к этому разделу.</p>
+    <a class="btn" th:href="@{/}">Вернуться</a>
+  </div>
+</main>
+</body>
+</html>

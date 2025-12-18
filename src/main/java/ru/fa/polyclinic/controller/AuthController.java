@@ -11,8 +11,4 @@ public class AuthController {
         return "auth/login";
     }
 
-    @GetMapping("/register")
-    public String registerPage() {
-        return "auth/register";
-    }
 }

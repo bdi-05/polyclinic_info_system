@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Об авторе</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <span class="brand">Поликлиника</span>
+      <span class="brand-subtitle">Раздел: об авторе</span>
+    </div>
+    <div class="user-block">
+      <a class="btn btn-light btn-small" th:href="@{/}">На главную</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="card">
+    <h1 style="margin-top:0;">Об авторе</h1>
+
+    <div class="muted" style="margin-top:6px;">
+      Учебный проект: «Информационно-справочная система поликлиники»
+    </div>
+
+    <div style="margin-top:16px; line-height:1.6;">
+      <p><b>Автор:</b> Борисова Дарья Игоревна</p>
+      <p><b>Направление:</b> Прикладная информатика</p>
+      <p><b>Стек:</b> Spring Boot, Thymeleaf, PostgreSQL, Spring Security</p>
+      <p><b>Функциональность:</b> справочники пациентов/врачей, записи на приём, отчёты и аналитика, разграничение прав доступа</p>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

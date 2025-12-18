@@ -19,12 +19,32 @@ public class SecurityConfig {
         http
                 .csrf(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
-                        // публичные страницы
-                        .requestMatchers("/login", "/register", "/css/**", "/error").permitAll()
-                        // страница "об авторе" можно оставить публичной
-                        .requestMatchers("/about").permitAll()
-                        // всё остальное — только после входа
+                        // публичные
+                        .requestMatchers("/login", "/register", "/css/**", "/error", "/access-denied").permitAll()
+
+                        // ОБ АВТОРЕ — можно всем залогиненным
+                        .requestMatchers("/about").authenticated()
+
+                        // Админ — всё
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+
+                        // Пациенты
+                        .requestMatchers("/patients/**").hasAnyRole("ADMIN", "REGISTRY")
+
+                        // Врачи
+                        .requestMatchers("/doctors/**").hasAnyRole("ADMIN", "REGISTRY")
+
+                        // Записи
+                        .requestMatchers("/appointments/**").hasAnyRole("ADMIN", "REGISTRY", "DOCTOR")
+
+                        // Статистика
+                        .requestMatchers("/stats/**").hasAnyRole("ADMIN", "REGISTRY", "DOCTOR")
+
+                        // остальное — только после входа
                         .anyRequest().authenticated()
+                )
+                .exceptionHandling(ex -> ex
+                        .accessDeniedPage("/access-denied")
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
@@ -32,6 +52,7 @@ public class SecurityConfig {
                         .permitAll()
                 )
                 .logout(logout -> logout
+                        // logout в Spring Security при CSRF — через POST
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
                         .permitAll()
